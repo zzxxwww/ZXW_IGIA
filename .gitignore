@@ -1,38 +1,10 @@
-# OS & Editor files
-.DS_Store
-Thumbs.db
-Desktop.ini
-.vscode/
-.idea/
-*.swp
-*.swo
-
-# Python / AI caches
 __pycache__/
 *.py[cod]
 *$py.class
-.pytest_cache/
-.ipynb_checkpoints/
-venv/
 .venv/
-env/
-
-# Large raw datasets (keep lightweight demo checkpoints <5MB and benchmark_cases.npz in git!)
-*.root
-*.h5
-*.hdf5
-demo/data/train_*.npz
-demo/data/val_*.npz
-
-# Temporary scratch files
-tmp/
-temp/
-*.tmp
-*.log
-
-# Local multi-branch convenience mirror
-本地快捷汇总_申报书与分析文档/
-Start_Local_Demo.bat
-Start_Public_Demo.bat
-四川大学大学生创新训练计划项目申报书_*.docx
-四川大学大学生创新训练计划项目申报书_*.pdf
+venv/
+.env
+.tavily/
+运行备份/
+.DS_Store
+Thumbs.db

@@ -1,4 +1,4 @@
-param([ValidateSet('check','train','evaluate','figures','app')][string]$Action='check')
+﻿param([ValidateSet('check','train','evaluate','figures','app')][string]$Action='check')
 $ErrorActionPreference='Stop'
 [Console]::OutputEncoding=[System.Text.UTF8Encoding]::new($false)
 $env:PYTHONUTF8='1'
@@ -14,7 +14,7 @@ if(-not $pythonPath){
   $found=Get-Command python -ErrorAction SilentlyContinue
   if($found){$pythonPath=$found.Source}
 }
-if(-not $pythonPath){throw '未找到Python环境。请按 README.md 创建 .venv 并安装 requirements.txt 依赖。'}
+if(-not $pythonPath){throw 'Python environment not found. Please see README.md to set up .venv.'}
 Push-Location -LiteralPath $PSScriptRoot
 try { & $pythonPath -u (Join-Path $PSScriptRoot 'run.py') --action $Action; $resultCode=$LASTEXITCODE }
 finally { Pop-Location }

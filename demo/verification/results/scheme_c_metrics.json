@@ -1,0 +1,112 @@
+{
+  "train_scenes": 210,
+  "val_scenes": 35,
+  "unseen_test_scenes": 45,
+  "flux_levels": [
+    35000,
+    65000,
+    95000,
+    130000
+  ],
+  "flux_rmse": {
+    "pinhole_net": [
+      0.1005,
+      0.0904,
+      0.0873,
+      0.0864
+    ],
+    "compton_net": [
+      0.0909,
+      0.0845,
+      0.0773,
+      0.0818
+    ],
+    "mlem25": [
+      0.1039,
+      0.0961,
+      0.0905,
+      0.087
+    ],
+    "joint_direct": [
+      0.0649,
+      0.0501,
+      0.0482,
+      0.046
+    ],
+    "joint_synergy": [
+      0.057,
+      0.0438,
+      0.0411,
+      0.0383
+    ]
+  },
+  "flux_rmse_se": {
+    "pinhole_net": [
+      0.0042,
+      0.0023,
+      0.0023,
+      0.0018
+    ],
+    "compton_net": [
+      0.0032,
+      0.0027,
+      0.0019,
+      0.0027
+    ],
+    "mlem25": [
+      0.0078,
+      0.0072,
+      0.0066,
+      0.0065
+    ],
+    "joint_direct": [
+      0.0046,
+      0.0019,
+      0.0015,
+      0.0013
+    ],
+    "joint_synergy": [
+      0.0038,
+      0.0019,
+      0.0013,
+      0.0011
+    ]
+  },
+  "standard_flux_95k_summary": {
+    "pinhole_net": {
+      "psnr_db": 21.3,
+      "ssim": 0.4767,
+      "rmse": 0.0873,
+      "mean_cpu_ms": 40.81,
+      "median_cpu_ms": 39.31
+    },
+    "compton_net": {
+      "psnr_db": 22.36,
+      "ssim": 0.5177,
+      "rmse": 0.0773,
+      "mean_cpu_ms": 408.34,
+      "median_cpu_ms": 410.19
+    },
+    "mlem25": {
+      "psnr_db": 21.89,
+      "ssim": 0.5599,
+      "rmse": 0.0905,
+      "mean_cpu_ms": 2969.19,
+      "median_cpu_ms": 2930.43
+    },
+    "joint_direct": {
+      "psnr_db": 26.52,
+      "ssim": 0.6557,
+      "rmse": 0.0482,
+      "mean_cpu_ms": 223.69,
+      "median_cpu_ms": 221.96
+    },
+    "joint_synergy": {
+      "psnr_db": 27.93,
+      "ssim": 0.7163,
+      "rmse": 0.0411,
+      "mean_cpu_ms": 765.27,
+      "median_cpu_ms": 772.33
+    }
+  }
+}

@@ -21,6 +21,7 @@
 - `demo/forward_pkg/`：前期简化粒子输运抽样与探测器数字化退化修正模块（支持小孔准直、康普顿散射、联合模式及平行板多孔、MURA 编码孔径机理对照）
 - `demo/inverse_pkg/`：前端光子事例甄别/运动学解析网络与小孔准直、康普顿散射、双通道融合解析成像网络原型
 - `demo/app.py`：Streamlit 本地可视化交互验证界面
+- `demo/verification/`：申报书全套 8 幅插图可复现验证脚本（1.0 mm 阵列/连续晶体 DOI 敏感性、跨场景零泄漏事例甄别、统一无偏通量与列表模式 LM-MLEM 协同重建）
 - `demo/run_bnct_experiments.py` & `demo/generate_bnct_figures.py`：模拟数据生成、训练评估与图表绘制脚本
 - `run.py` / `检查环境与模型.bat` / `启动交互界面.bat`：跨机器便携自检与启动入口
 

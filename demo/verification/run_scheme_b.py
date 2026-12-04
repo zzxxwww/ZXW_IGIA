@@ -237,10 +237,10 @@ def main():
         pr_pt = torch.softmax(lg_pt, dim=-1).numpy()
         dc_np = dc_pt.view(-1).numpy()
 
-    # Unscreened fixed-window backprojection (channel 2 of project_compton_channels is raw energy-window backprojection!)
+    # Unscreened fixed-window backprojection (Ch 0) vs AI-screened weighted backprojection (Ch 2)
     ch_comp = project_compton_channels(dig_pt, geom, pr_pt[:, 1], pr_pt[:, 2], dc_np)
-    bp_win = ch_comp[2] / (float(np.max(ch_comp[2])) + 1e-8)
-    bp_net = ch_comp[0] / (float(np.max(ch_comp[0])) + 1e-8)
+    bp_win = ch_comp[0] / (float(np.max(ch_comp[0])) + 1e-8)
+    bp_net = ch_comp[2] / (float(np.max(ch_comp[2])) + 1e-8)
     mid_row = geom.img_grid // 2
     xs_mm = np.linspace(-geom.fov_half_mm, geom.fov_half_mm, geom.img_grid)
     prof_gt = gt_pt[mid_row, :] / (float(np.max(gt_pt[mid_row, :])) + 1e-8)

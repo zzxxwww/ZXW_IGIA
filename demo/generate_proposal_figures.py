@@ -171,74 +171,91 @@ def generate_pure_analytical_fig1():
 
 
 def generate_clean_fig3_simplified_model():
-    fig, axes = plt.subplots(1, 2, figsize=(11.6, 4.6), dpi=500, gridspec_kw={"width_ratios": [1.08, 1.0]})
+    fig, axes = plt.subplots(1, 2, figsize=(11.8, 4.7), dpi=500, gridspec_kw={"width_ratios": [1.10, 1.0]})
 
-    # (a) 前期简化模拟几何模型与四类典型光子过程示意
+    # (a) 分区域准直—康普顿复合探测简化几何模型（含 6LiF 热中子屏蔽与准直隔离腔）
     ax = axes[0]
-    ax.set_xlim(-66, 68)
-    ax.set_ylim(-38, 202)
+    ax.set_xlim(-68, 70)
+    ax.set_ylim(-40, 204)
     ax.axis("off")
-    ax.set_title("(a) 前期简化探测几何模型与四类典型光子过程示意", fontsize=11.0, fontweight="bold", pad=8)
+    ax.set_title("(a) 前期简化分区域准直—康普顿复合探测几何模型示意", fontsize=10.9, fontweight="bold", pad=8)
 
-    phantom = FancyBboxPatch((-48, 160), 96, 31, boxstyle="round,pad=0.3,rounding_size=4.0",
+    # 3D Water Phantom & 2D Reference Target Plane
+    phantom = FancyBboxPatch((-48, 157), 96, 34, boxstyle="round,pad=0.3,rounding_size=4.0",
                              fc="#EFF6FF", ec="#2563EB", lw=1.4, ls="--")
     ax.add_patch(phantom)
-    ax.text(-45, 183.5, "BNCT 照射靶区 / 水模体积", fontsize=8.9, fontweight="bold", color="#1E3A8A")
-    tumor = Circle((-10, 171), 6.2, fc="#EF4444", ec="#991B1B", lw=1.2, alpha=0.90)
+    ax.text(-45, 184.2, "三维水模体积 (含组织散射/衰减)", fontsize=8.6, fontweight="bold", color="#1E3A8A")
+    ax.plot([-46, 46], [171, 171], color="#64748B", ls=":", lw=1.1)
+    ax.text(-45, 161.2, "单视角二维参考平面 $z_s$", fontsize=7.8, color="#334155")
+
+    tumor = Circle((-8, 171), 6.0, fc="#EF4444", ec="#991B1B", lw=1.2, alpha=0.92, zorder=4)
     ax.add_patch(tumor)
-    ax.text(-10, 171, "$^{10}$B", ha="center", va="center", fontsize=8.0, color="white", fontweight="bold")
-    ax.plot(24, 171, marker="*", markersize=9, color="#7C3AED")
-    ax.text(27, 168.5, "$^1$H(n,$\\gamma$)本底", fontsize=8.2, color="#5B21B6")
+    ax.text(-8, 171, "$^{10}$B", ha="center", va="center", fontsize=7.9, color="white", fontweight="bold", zorder=5)
+    ax.plot(26, 178, marker="*", markersize=8.5, color="#7C3AED", zorder=4)
+    ax.text(28.5, 176.5, "$^1$H(n,$\\gamma$)本底", fontsize=8.0, color="#5B21B6")
 
-    w_left = Polygon([(-46, 30), (-6.5, 30), (-1.8, 36), (-6.5, 42), (-46, 42)], closed=True, fc="#475569", ec="#1E293B", lw=1.3)
-    w_right = Polygon([(46, 30), (6.5, 30), (1.8, 36), (6.5, 42), (46, 42)], closed=True, fc="#475569", ec="#1E293B", lw=1.3)
-    ax.add_patch(w_left)
-    ax.add_patch(w_right)
-    ax.text(-44, 45.5, "钨合金双圆锥刀口小孔准直器", fontsize=9.0, fontweight="bold", color="#1E293B")
+    # 6LiF Thermal Neutron Shielding Layer in front of collimator/detector (z = 47..50)
+    lif = Rectangle((-39, 47.0), 78, 3.2, fc="#FEF3C7", ec="#D97706", lw=1.1)
+    ax.add_patch(lif)
+    ax.text(40.5, 48.5, "$^6$LiF 热中子屏蔽层\n(滤除热中子)", va="center", fontsize=8.0, fontweight="bold", color="#92400E")
 
-    d1 = Rectangle((-32, -3.0), 64, 6.0, fc="#DBEAFE", ec="#1D4ED8", lw=1.6)
+    # Central Tungsten Knife-Edge Pinhole + Vertical Shielding Baffle Walls (isolating central pinhole zone [-14, 14] on D1!)
+    w_left = Polygon([(-16.5, 30), (-5.5, 30), (-1.6, 36), (-5.5, 42), (-16.5, 42)], closed=True, fc="#475569", ec="#1E293B", lw=1.2)
+    w_right = Polygon([(16.5, 30), (5.5, 30), (1.6, 36), (5.5, 42), (16.5, 42)], closed=True, fc="#475569", ec="#1E293B", lw=1.2)
+    baffle_l = Rectangle((-16.5, 3.5), 3.0, 26.5, fc="#64748B", ec="#1E293B", lw=1.0)
+    baffle_r = Rectangle((13.5, 3.5), 3.0, 26.5, fc="#64748B", ec="#1E293B", lw=1.0)
+    for p_patch in (w_left, w_right, baffle_l, baffle_r):
+        ax.add_patch(p_patch)
+    ax.text(-61.5, 34.5, "中心厚钨刀口\n小孔与防串扰侧壁", fontsize=8.0, fontweight="bold", color="#1E293B")
+
+    # Open Peripheral Compton Coincidence Window Labels (|x| > 16.5 mm)
+    ax.annotate("", xy=(17.5, 36), xytext=(38.5, 36), arrowprops=dict(arrowstyle="<->", lw=1.2, color="#059669"))
+    ax.text(28.0, 39.5, "外围符合散射窗", ha="center", fontsize=7.9, fontweight="bold", color="#065F46")
+
+    # Front scatter detector D1 (z = 0) & Rear absorber detector D2 (z = -24)
+    d1 = Rectangle((-38, -3.0), 76, 6.0, fc="#DBEAFE", ec="#1D4ED8", lw=1.5)
+    d2 = Rectangle((-40, -31.0), 80, 14.0, fc="#DCFCE7", ec="#059669", lw=1.5)
     ax.add_patch(d1)
-    ax.text(34, 0, "前层散射探测器 D1\n(位置灵敏薄晶体)", va="center", fontsize=8.6, color="#1E3A8A", fontweight="bold")
-
-    d2 = Rectangle((-36, -31.0), 72, 14.0, fc="#DCFCE7", ec="#059669", lw=1.6)
     ax.add_patch(d2)
-    ax.text(38, -24.0, "后层吸收探测器 D2\n(位置灵敏厚晶体)", va="center", fontsize=8.6, color="#065F46", fontweight="bold")
+    ax.text(39.5, 0.0, "前层散射层 D1", va="center", fontsize=8.4, color="#1E3A8A", fontweight="bold")
+    ax.text(41.5, -24.0, "后层吸收层 D2", va="center", fontsize=8.4, color="#065F46", fontweight="bold")
 
-    # Ray ①
-    ax.annotate("", xy=(3.0, 0.5), xytext=(-10.0, 171.0),
-                arrowprops=dict(arrowstyle="-|>,head_width=0.35", lw=2.0, color="#2563EB"))
-    ax.plot(3.0, 0.5, "o", color="#2563EB", markersize=6)
-    ax.text(-30, 108, "① 小孔准直投影事例\n(几何缩像空间定位)", fontsize=8.5, color="#1D4ED8", fontweight="bold",
+    # Ray ①: Valid Pinhole Collimation Ray into isolated central zone of D1
+    ax.annotate("", xy=(1.8, 0.5), xytext=(-8.0, 171.0),
+                arrowprops=dict(arrowstyle="-|>,head_width=0.33", lw=2.0, color="#2563EB"))
+    ax.plot(1.8, 0.5, "o", color="#2563EB", markersize=5.8)
+    ax.text(-61.5, 114, "① 中心小孔准直事例\n(独立腔体防穿板淹没)", fontsize=8.0, color="#1D4ED8", fontweight="bold",
             bbox=dict(boxstyle="round,pad=0.2", fc="#EFF6FF", ec="#93C5FD", alpha=0.92))
 
-    # Ray ②
-    ax.plot([-10.0, -3.8], [171.0, 38.0], color="#D97706", lw=1.6, ls="--")
-    ax.annotate("", xy=(-9.0, 1.0), xytext=(-3.8, 38.0),
-                arrowprops=dict(arrowstyle="-|>,head_width=0.3", lw=1.6, ls="--", color="#D97706"))
-    ax.text(-48, 12, "② 刀口穿壁/\n孔壁散射模糊", fontsize=8.2, color="#B45309")
+    # Ray ②: Knife-edge penetration / scatter near aperture
+    ax.plot([-8.0, -2.8], [171.0, 37.5], color="#D97706", lw=1.5, ls="--")
+    ax.annotate("", xy=(-6.5, 0.8), xytext=(-2.8, 37.5),
+                arrowprops=dict(arrowstyle="-|>,head_width=0.28", lw=1.5, ls="--", color="#D97706"))
+    ax.text(-61.5, 11, "② 刀口穿壁/散射", fontsize=7.9, color="#B45309")
 
-    # Ray ③
-    p_d1 = np.array([0.8, 0.0])
-    p_d2 = np.array([13.5, -24.0])
-    ax.plot([-10.0, p_d1[0]], [171.0, p_d1[1]], color="#059669", lw=1.9)
+    # Ray ③: High-efficiency Unobstructed Peripheral 2-hit Compton Event (entering outer coincidence window!)
+    p_d1 = np.array([25.0, 0.0])
+    p_d2 = np.array([31.5, -24.0])
+    ax.plot([-8.0, p_d1[0]], [171.0, p_d1[1]], color="#059669", lw=1.9)
     ax.annotate("", xy=(p_d2[0], p_d2[1]), xytext=(p_d1[0], p_d1[1]),
-                arrowprops=dict(arrowstyle="-|>,head_width=0.35", lw=1.9, color="#059669"))
-    ax.plot(*p_d1, "o", color="#10B981", markersize=6, mec="#065F46")
-    ax.plot(*p_d2, "s", color="#059669", markersize=6, mec="#064E3B")
-    ax.plot([p_d1[0], -10.0], [p_d1[1], 171.0], color="#10B981", lw=1.1, ls=":")
-    ax.plot([p_d1[0], -36.0], [p_d1[1], 171.0], color="#10B981", lw=1.1, ls=":")
-    cone_poly = Polygon([p_d1, (-10.0, 171.0), (-20.0, 171.0)], closed=True, fc="#10B981", alpha=0.12)
+                arrowprops=dict(arrowstyle="-|>,head_width=0.33", lw=1.9, color="#059669"))
+    ax.plot(*p_d1, "o", color="#10B981", markersize=5.8, mec="#065F46")
+    ax.plot(*p_d2, "s", color="#059669", markersize=5.8, mec="#064E3B")
+    # Backprojected cone passing through (-8, 171)
+    ax.plot([p_d1[0], -8.0], [p_d1[1], 171.0], color="#10B981", lw=1.1, ls=":")
+    ax.plot([p_d1[0], 12.0], [p_d1[1], 171.0], color="#10B981", lw=1.1, ls=":")
+    cone_poly = Polygon([p_d1, (-8.0, 171.0), (12.0, 171.0)], closed=True, fc="#10B981", alpha=0.13)
     ax.add_patch(cone_poly)
-    ax.text(5, 86, "③ 双层符合康普顿事例\n($E_1, E_2$ 反推散射圆锥 $\\theta$)", fontsize=8.5, color="#065F46", fontweight="bold",
+    ax.text(8, 86, "③ 外围窗双层符合康普顿\n(大立体角高几何效率)", fontsize=8.0, color="#065F46", fontweight="bold",
             bbox=dict(boxstyle="round,pad=0.2", fc="#ECFDF5", ec="#6EE7B7", alpha=0.92))
 
-    # Ray ④
-    ax.annotate("", xy=(21.0, -22.0), xytext=(24.0, 171.0),
-                arrowprops=dict(arrowstyle="-|>,head_width=0.32", lw=1.6, ls="-.", color="#7C3AED"))
-    ax.text(25, 126, "④ 2.223 MeV\n强穿板本底干扰", fontsize=8.3, color="#6D28D9", fontweight="bold")
+    # Ray ④: 2.223 MeV high-energy gamma background
+    ax.annotate("", xy=(-24.0, -22.0), xytext=(26.0, 178.0),
+                arrowprops=dict(arrowstyle="-|>,head_width=0.30", lw=1.4, ls="-.", color="#7C3AED"))
+    ax.text(19, 133, "④ 2.223 MeV\n强穿透本底", fontsize=8.0, color="#6D28D9", fontweight="bold")
 
-    ax.annotate("", xy=(-60, 186), xytext=(-60, -32), arrowprops=dict(arrowstyle="->", lw=1.2, color="#64748B"))
-    ax.text(-63, 189, "$+z$", fontsize=9.0, color="#47556B", fontweight="bold")
+    ax.annotate("", xy=(-65.5, 188), xytext=(-65.5, -32), arrowprops=dict(arrowstyle="->", lw=1.2, color="#64748B"))
+    ax.text(-68.0, 191, "$+z$", fontsize=8.8, color="#47556B", fontweight="bold")
 
     # (b) 位置灵敏探测器两类读出构型参数化建模示意
     axb = axes[1]
